@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+
+<style>
+body{
+    font-family: sans-serif;
+    text-align:center;
+    background: linear-gradient(180deg,#1e3c72,#2a5298);
+    color:white;
+}
+
+h1{
+    margin-top:30px;
+}
+
+button{
+    font-size:20px;
+    padding:15px 30px;
+    border:none;
+    border-radius:10px;
+    background:#ffcc00;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ffdd33;
+}
+
+#gachaBox{
+    margin:40px auto;
+    width:220px;
+    height:220px;
+    border-radius:20px;
+    background:white;
+    color:black;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    font-weight:bold;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.rare{
+    color:purple;
+}
+
+.super{
+    color:red;
+}
+
+.normal{
+    color:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎮 ガチャゲーム</h1>
+
+<div id="gachaBox">？</div>
+
+<button onclick="gacha()">ガチャを引く</button>
+
+<script>
+
+function gacha(){
+
+    const box = document.getElementById("gachaBox")
+
+    box.innerHTML = "抽選中..."
+    box.className = ""
+
+    setTimeout(function(){
+
+        let r = Math.random()
+
+        if(r < 0.6){
+            box.innerHTML = "R<br>スライム"
+            box.className = "normal"
+        }
+        else if(r < 0.9){
+            box.innerHTML = "SR<br>ドラゴン"
+            box.className = "rare"
+        }
+        else{
+            box.innerHTML = "SSR<br>フェニックス"
+            box.className = "super"
+        }
+
+    },1000)
+
+}
+
+</script>
+
+</body>
+</html>
